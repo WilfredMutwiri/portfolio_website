@@ -1,97 +1,91 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/hero-bg.jpg";
 
+const stats = [
+  { value: "2+", label: "Years building" },
+  { value: "6", label: "Teams worked with" },
+  { value: "7", label: "Live products" },
+];
+
+const socials = [
+  { href: "https://github.com/WilfredMutwiri", label: "GitHub", icon: Github },
+  { href: "https://www.linkedin.com/in/wilfred-mutwiri-ba3bb8236/", label: "LinkedIn", icon: Linkedin },
+  { href: "mailto:wilfredmutwiri20@gmail.com", label: "Email", icon: Mail },
+];
+
 export function Hero() {
   return (
-    <section id="home" className="relative pt-28 sm:pt-32 min-h-[90vh] flex items-center overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={profileImage}
-          alt="Wilfred Mutwiri background portrait"
-          className="w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-background/70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/75 to-background/88" />
-      </div>
+    <section id="home" className="pt-32 pb-20 sm:pt-40 sm:pb-24">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="mx-auto w-11/12 md:w-10/12"
+      >
+        <div className="grid items-center gap-12 md:grid-cols-[1fr_auto]">
+          <div className="max-w-2xl">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Full Stack Developer at Tekkstudio LLC
+            </p>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-4xl"
-        >
-          <div className="rounded-2xl border border-border/80 bg-background/78 backdrop-blur-sm p-6 sm:p-8 md:p-10 text-center shadow-card">
-            <motion.p
-              className="text-sm font-semibold uppercase tracking-[0.18em] text-primary"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-            >
-              Full Stack Software Engineer
-            </motion.p>
+            <h1 className="mt-6 text-4xl sm:text-5xl font-semibold leading-[1.1]">
+              Wilfred Mutwiri
+            </h1>
+            <p className="mt-4 text-xl sm:text-2xl text-muted-foreground leading-snug">
+              I build web platforms, SaaS products and AI-powered tools that businesses run on.
+            </p>
 
-            <motion.p
-              className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight text-foreground"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              I build reliable web and mobile products for startups and growing teams.
-            </motion.p>
+            <p className="mt-6 text-muted-foreground leading-relaxed">
+              I work with React, Django and AWS, from the database through to the interface. I also make
+              motion graphics that help products reach their audience.
+            </p>
 
-            <motion.p
-              className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              Software developer focused on React, Django, and React Native. I ship clean,
-              maintainable solutions that support business outcomes.
-            </motion.p>
-
-            <motion.div
-              className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <Button size="lg" className="w-full sm:w-auto" asChild>
-                <a href="#projects">View My Work</a>
-              </Button>
-
-              <Button variant="outline" size="lg" className="w-full sm:w-auto bg-background/70" asChild>
-                <a href="#contact">Contact Me</a>
-              </Button>
-            </motion.div>
-
-            <motion.div
-              className="mt-5 flex items-center justify-center gap-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <Button variant="outline" size="icon" className="bg-background/70" asChild>
-                <a href="https://github.com/WilfredMutwiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <Github className="h-5 w-5" />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <a href="#projects">
+                  View my work
+                  <ArrowRight className="ml-1 h-4 w-4" />
                 </a>
               </Button>
-              <Button variant="outline" size="icon" className="bg-background/70" asChild>
-                <a href="https://www.linkedin.com/in/wilfred-mutwiri-ba3bb8236/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <Linkedin className="h-5 w-5" />
-                </a>
+              <Button variant="outline" size="lg" asChild>
+                <a href="#contact">Get in touch</a>
               </Button>
-              <Button variant="outline" size="icon" className="bg-background/70" asChild>
-                <a href="mailto:wilfredmutwiri20@gmail.com" aria-label="Email">
-                  <Mail className="h-5 w-5" />
-                </a>
-              </Button>
-            </motion.div>
+              <div className="flex items-center gap-1 sm:ml-2">
+                {socials.map(({ href, label, icon: Icon }) => (
+                  <Button key={label} variant="ghost" size="icon" asChild>
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  </Button>
+                ))}
+              </div>
+            </div>
           </div>
-        </motion.div>
-      </div>
+
+          <img
+            src={profileImage}
+            alt="Wilfred Mutwiri"
+            className="w-full max-w-[420px] aspect-[4/5] rounded-xl border object-cover object-[50%_35%] md:w-[340px] lg:w-[420px]"
+          />
+        </div>
+
+        <div className="mt-16 grid grid-cols-3 border-y">
+          {stats.map((s, i) => (
+            <div key={s.label} className={`py-6 ${i > 0 ? "border-l pl-4 sm:pl-6" : ""}`}>
+              <p className="text-2xl sm:text-3xl font-semibold">{s.value}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
