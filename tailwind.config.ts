@@ -98,8 +98,8 @@ export default {
 				'scale-in': 'scaleIn 0.5s ease-out'
 			},
 			fontFamily: {
-				'sans': ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				'mono': ['JetBrains Mono', 'monospace']
+				'sans': ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				'mono': ['"Geist Mono"', 'ui-monospace', 'monospace']
 			},
 			boxShadow: {
 				'elegant': 'var(--shadow-elegant)',

@@ -1,111 +1,87 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin,Phone} from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { title } from "process";
+import { SectionHeading } from "@/components/SectionHeading";
 
 const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    value: "wilfredmutwiri20@gmail.com",
-    href: "mailto:wilfredmutwiri20@gmail.com",
+    lines: [{ value: "wilfredmutwiri20@gmail.com", href: "mailto:wilfredmutwiri20@gmail.com" }],
+  },
+  {
+    icon: Phone,
+    title: "Phone",
+    lines: [
+      { value: "+254 745 567 568", href: "tel:+254745567568" },
+      { value: "+254 115 651 863", href: "tel:+254115651863" },
+    ],
   },
   {
     icon: MapPin,
     title: "Location",
-    value: "Nairobi, Kenya",
-    href: null,
+    lines: [{ value: "Nairobi, Kenya · Open to remote", href: null }],
   },
-  // phone
-  {
-    icon:Phone,
-    title:"Phone",
-    value:"+254 745 567 568",
-    href:"tel:+254745567568"
-  }
 ];
 
 const socialLinks = [
-  {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/WilfredMutwiri",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/wilfred-mutwiri-ba3bb8236/",
-  },
+  { icon: Github, label: "GitHub", href: "https://github.com/WilfredMutwiri" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/wilfred-mutwiri-ba3bb8236/" },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="py-20 sm:py-24">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Contact</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Open to software engineering opportunities, project collaborations, and technical discussions.
-          </p>
-        </motion.div>
+    <section id="contact" className="py-20 sm:py-24 border-t">
+      <div className="mx-auto w-11/12 md:w-10/12">
+        <SectionHeading
+          label="Contact"
+          title="Let's work together"
+          description="Open to full stack roles, freelance projects and collaborations. Tell me what you're working on."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-4"
           >
-            <div className="space-y-3">
-              <h3 className="text-2xl font-semibold">Let's work together</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Share a brief about your project, timeline, and goals. I respond as soon as possible.
-              </p>
-            </div>
+            {contactInfo.map((info) => (
+              <div key={info.title} className="surface flex items-start gap-4 p-5">
+                <info.icon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{info.title}</p>
+                  {info.lines.map((line) =>
+                    line.href ? (
+                      <a
+                        key={line.value}
+                        href={line.href}
+                        className="block truncate font-medium hover:underline underline-offset-4"
+                      >
+                        {line.value}
+                      </a>
+                    ) : (
+                      <p key={line.value} className="font-medium">
+                        {line.value}
+                      </p>
+                    ),
+                  )}
+                </div>
+              </div>
+            ))}
 
-            <div className="space-y-4">
-              {contactInfo.map((info) => (
-                <Card key={info.title} className="shadow-card">
-                  <CardContent className="p-4">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
-                        <info.icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-medium">{info.title}</p>
-                        {info.href ? (
-                          <a href={info.href} className="text-muted-foreground hover:text-foreground transition-colors">
-                            {info.value}
-                          </a>
-                        ) : (
-                          <p className="text-muted-foreground">{info.value}</p>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div>
-              <h4 className="font-semibold mb-3">Professional Profiles</h4>
-              <div className="flex gap-3">
+            <div className="surface p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Find me online</p>
+              <div className="mt-3 flex gap-2">
                 {socialLinks.map((social) => (
-                  <Button key={social.label} variant="outline" size="icon" asChild>
-                    <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
-                      <social.icon className="h-5 w-5" />
-                      <span className="sr-only">{social.label}</span>
+                  <Button key={social.label} variant="outline" size="sm" asChild>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                      <social.icon className="mr-2 h-4 w-4" />
+                      {social.label}
                     </a>
                   </Button>
                 ))}
@@ -114,50 +90,48 @@ export function Contact() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
+            className="surface p-6 sm:p-8"
           >
-            <Card className="shadow-card">
-              <CardHeader>
-                <CardTitle>Send a Message</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form action="https://formspree.io/f/xblkzbqv" method="POST" className="space-y-5">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" placeholder="Your full name" required />
-                  </div>
+            <h3 className="text-xl font-semibold">Send a message</h3>
+            <p className="mt-1 text-sm text-muted-foreground">I usually reply within a day.</p>
+            <form action="https://formspree.io/f/xblkzbqv" method="POST" className="mt-6 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input id="name" name="name" placeholder="Your full name" required className="bg-background" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input id="email" type="email" name="email" placeholder="you@example.com" required className="bg-background" />
+                </div>
+              </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" name="email" placeholder="you@example.com" required />
-                  </div>
+              <div className="space-y-2">
+                <Label htmlFor="subject">Subject</Label>
+                <Input id="subject" name="subject" placeholder="Project inquiry" required className="bg-background" />
+              </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
-                    <Input id="subject" name="subject" placeholder="Project inquiry" required />
-                  </div>
+              <div className="space-y-2">
+                <Label htmlFor="message">Message</Label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  placeholder="Share the project scope, timeline and goals."
+                  rows={5}
+                  className="resize-none bg-background"
+                  required
+                />
+              </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      placeholder="Share project scope, timeline, and goals."
-                      rows={5}
-                      className="resize-none"
-                      required
-                    />
-                  </div>
-
-                  <Button type="submit" className="w-full" size="lg">
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+              <Button type="submit" className="w-full" size="lg">
+                <Send className="mr-2 h-4 w-4" />
+                Send message
+              </Button>
+            </form>
           </motion.div>
         </div>
       </div>
